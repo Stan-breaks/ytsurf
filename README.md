@@ -1,6 +1,6 @@
 # Ytsurf
 
-YouTube in your terminal. Clean and distraction-free.
+YouTube in your terminal.
 
 <p align="center">
   <a href="xmpp:ytsurf@groups.stanbreaks.com?join">
