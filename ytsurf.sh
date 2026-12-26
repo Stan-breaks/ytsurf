@@ -451,6 +451,7 @@ setup_cleanup() {
 
 # Disable tab completion and make Tab a no-op for readline prompts
 setup_readline() {
+  HISTCONTROL=erasedups
   bind 'set disable-completion on' 2>/dev/null || true
   bind -m emacs '"\t": ""' 2>/dev/null || true
   bind -m vi-insert '"\t": ""' 2>/dev/null || true
@@ -1371,6 +1372,8 @@ get_search_query() {
     echo "No query entered. Exiting."
     exit 1
   fi
+
+  history -s -- "$query"
 }
 
 fetch_search_results() {
