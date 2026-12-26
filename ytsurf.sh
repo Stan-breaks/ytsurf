@@ -449,6 +449,13 @@ setup_cleanup() {
   trap 'rm -rf "$TMPDIR"' EXIT
 }
 
+# Disable tab completion and make Tab a no-op for readline prompts
+setup_readline() {
+  bind 'set disable-completion on' 2>/dev/null || true
+  bind -m emacs '"\t": ""' 2>/dev/null || true
+  bind -m vi-insert '"\t": ""' 2>/dev/null || true
+}
+
 # Validate required dependencies
 check_dependencies() {
   local missing_deps=()
@@ -991,7 +998,7 @@ save_queue_to_playlist() {
   if [[ "$use_rofi" = true ]]; then
     playlist=$(rofi -dmenu -p "Enter playlist name:")
   else
-    read -rp "Enter playlist name(empty to cancel): " playlist
+    read -rep "Enter playlist name(empty to cancel): " playlist
   fi
   if [[ -z "$playlist" ]]; then
     echo "No playlist name entered. Exiting."
@@ -1356,7 +1363,7 @@ get_search_query() {
     if [[ "$use_rofi" = true ]]; then
       query=$(rofi -dmenu -p "Enter YouTube search:")
     else
-      read -rp "Enter YouTube search(empty to exit): " query
+      read -rep "Enter YouTube search(empty to exit): " query
     fi
   fi
 
@@ -1715,4 +1722,5 @@ configuration
 setup_cleanup
 check_dependencies
 parse_arguments "$@"
+setup_readline
 main
