@@ -1,4 +1,5 @@
 {
+  bashInteractive,
   socat,
   chafa,
   curl,
@@ -17,6 +18,7 @@ stdenvNoCC.mkDerivation {
   version = "3.1.8"; # update when you tag releases
 
   nativeBuildInputs = [makeWrapper];
+  buildInputs = [bashInteractive];
 
   dontUnpack = true;
   dontConfigure = true;
